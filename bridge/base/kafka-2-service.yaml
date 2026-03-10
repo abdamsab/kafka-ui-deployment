@@ -1,0 +1,21 @@
+#! kafka-2-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: kafka-2-published
+    namespace: kafka
+    labels:
+        com.docker.compose.project: kafka
+        com.docker.compose.service: kafka-2
+spec:
+    selector:
+        com.docker.compose.project: kafka
+        com.docker.compose.service: kafka-2
+    ports:
+        - name: kafka-2-9093
+          port: 9093
+          protocol: TCP
+          targetPort: kafka-2-9093
+
+# check if there is at least one published port

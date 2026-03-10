@@ -1,0 +1,21 @@
+#! kafka-2-expose.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: kafka-2
+    namespace: kafka
+    labels:
+        com.docker.compose.project: kafka
+        com.docker.compose.service: kafka-2
+spec:
+    selector:
+        com.docker.compose.project: kafka
+        com.docker.compose.service: kafka-2
+    ports:
+        - name: kafka-2-9092
+          port: 9092
+          targetPort: kafka-2-9092
+        - name: kafka-2-9093
+          port: 9093
+          targetPort: kafka-2-9093

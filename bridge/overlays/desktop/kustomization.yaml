@@ -1,0 +1,13 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - ../../base
+patches:
+    - path: kafka-1-kafka-1-data-persistentVolumeClaim.yaml
+    - path: kafka-1-service.yaml
+    - path: kafka-2-kafka-2-data-persistentVolumeClaim.yaml
+    - path: kafka-2-service.yaml
+    - path: kafka-3-kafka-3-data-persistentVolumeClaim.yaml
+    - path: kafka-3-service.yaml

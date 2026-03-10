@@ -1,0 +1,18 @@
+#! kafka-2-kafka-2-data-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: kafka-2-kafka-2-data
+    namespace: kafka
+    labels:
+        com.docker.compose.service: kafka-2
+        com.docker.compose.volume: kafka-2-data
+spec:
+    accessModes:
+        # TODO would need to check which services use this volume
+        - ReadWriteOnce
+    volumeMode: Filesystem
+    resources:
+        requests:
+            storage: 100Mi

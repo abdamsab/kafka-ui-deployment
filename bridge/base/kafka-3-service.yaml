@@ -1,0 +1,19 @@
+#! kafka-3-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: kafka-3-published
+    namespace: kafka
+    labels:
+        com.docker.compose.project: kafka
+        com.docker.compose.service: kafka-3
+spec:
+    selector:
+        com.docker.compose.project: kafka
+        com.docker.compose.service: kafka-3
+    ports:
+        - name: kafka-3-9094
+          port: 9094
+          protocol: TCP
+          targetPort: kafka-3-9094

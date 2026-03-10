@@ -1,0 +1,68 @@
+#! kafka-2-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: kafka-2
+    namespace: kafka
+    labels:
+        com.docker.compose.project: kafka
+        com.docker.compose.service: kafka-2
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: kafka
+            com.docker.compose.service: kafka-2
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: kafka
+                com.docker.compose.service: kafka-2
+                com.docker.compose.network.default: "true"
+        spec:
+            containers:
+                - name: kafka-2
+                  image: confluentinc/cp-kafka:latest
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: CLUSTER_ID
+                      value: "MkU3OEVBNTcwNTJENDM2Qk"
+                    - name: KAFKA_ADVERTISED_LISTENERS
+                      value: "PLAINTEXT://kafka-2:29092,PLAINTEXT_HOST://host.docker.internal:9093"
+                    - name: KAFKA_CONTROLLER_LISTENER_NAMES
+                      value: "CONTROLLER"
+                    - name: KAFKA_CONTROLLER_QUORUM_VOTERS
+                      value: "1@kafka-1:29093,2@kafka-2:29093,3@kafka-3:29093"
+                    - name: KAFKA_INTER_BROKER_LISTENER_NAME
+                      value: "PLAINTEXT"
+                    - name: KAFKA_LISTENERS
+                      value: "PLAINTEXT://0.0.0.0:29092,CONTROLLER://0.0.0.0:29093,PLAINTEXT_HOST://0.0.0.0:9093"
+                    - name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP
+                      value: "PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT"
+                    - name: KAFKA_LOG_DIRS
+                      value: "/var/lib/kafka/data"
+                    - name: KAFKA_NODE_ID
+                      value: "2"
+                    - name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR
+                      value: "2"
+                    - name: KAFKA_PROCESS_ROLES
+                      value: "broker,controller"
+                    - name: KAFKA_TRANSACTION_STATE_LOG_MIN_ISR
+                      value: "1"
+                    - name: KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR
+                      value: "2"
+                  ports:
+                    - name: kafka-2-9092
+                      containerPort: 9092
+                    - name: kafka-2-9093
+                      containerPort: 9093
+                  volumeMounts:
+                    - name: var-lib-kafka-data
+                      mountPath: /var/lib/kafka/data
+            volumes:
+                - name: var-lib-kafka-data
+                  persistentVolumeClaim:
+                    claimName: kafka-2-kafka-2-data

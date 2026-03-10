@@ -1,0 +1,8 @@
+#! 0-kafka-namespace.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Namespace
+metadata:
+    name: kafka
+    labels:
+        com.docker.compose.project: kafka

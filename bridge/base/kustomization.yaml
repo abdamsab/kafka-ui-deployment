@@ -1,0 +1,19 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-kafka-namespace.yaml
+    - default-network-policy.yaml
+    - kafka-1-deployment.yaml
+    - kafka-1-expose.yaml
+    - kafka-1-kafka-1-data-persistentVolumeClaim.yaml
+    - kafka-1-service.yaml
+    - kafka-2-deployment.yaml
+    - kafka-2-expose.yaml
+    - kafka-2-kafka-2-data-persistentVolumeClaim.yaml
+    - kafka-2-service.yaml
+    - kafka-3-deployment.yaml
+    - kafka-3-expose.yaml
+    - kafka-3-kafka-3-data-persistentVolumeClaim.yaml
+    - kafka-3-service.yaml

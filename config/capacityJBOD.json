@@ -1,0 +1,31 @@
+{
+  "brokerCapacities":[
+    {
+      "brokerId": "1",
+      "capacity": {
+        "DISK": {"/var/lib/kafka/data": "100000000"},
+        "CPU": "100",
+        "NW_IN": "125000",
+        "NW_OUT": "125000"
+      }
+    },
+    {
+      "brokerId": "2",
+      "capacity": {
+        "DISK": {"/var/lib/kafka/data": "100000000"},
+        "CPU": "100",
+        "NW_IN": "125000",
+        "NW_OUT": "125000"
+      }
+    },
+    {
+      "brokerId": "3",
+      "capacity": {
+        "DISK": {"/var/lib/kafka/data": "100000000"},
+        "CPU": "100",
+        "NW_IN": "125000",
+        "NW_OUT": "125000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+#! kafka-1-kafka-1-data-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: kafka-1-kafka-1-data
+    namespace: kafka
+spec:
+    storageClassName: "hostpath" # see docker/desktop-storage-provisioner
